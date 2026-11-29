@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 env:
-  VULNETIX_VERSION: v4.26.6
+  VULNETIX_VERSION: v0.0.1
 
 jobs:
   analyze:
@@ -22,23 +22,23 @@ jobs:
         include:
           - id: sca
             name: SCA
-            run: vulnetix sca --no-banner --no-progress --verbose
+            run: vulnesis sca --no-banner --no-progress --verbose
             artifact: .vulnetix/sbom.cdx.json
           - id: secrets
             name: Secrets
-            run: vulnetix secrets --ignore-binaries --ignore-git --no-banner --no-progress --verbose
+            run: vulnesis secrets --ignore-binaries --ignore-git --no-banner --no-progress --verbose
             artifact: .vulnetix/sast.sarif
           - id: licenses
             name: Licenses
-            run: vulnetix license --no-banner --no-progress --verbose
+            run: vulnesis license --no-banner --no-progress --verbose
             artifact: .vulnetix/sbom.cdx.json
           - id: cbom
             name: CBOM
-            run: vulnetix cbom --no-banner --no-progress --verbose
+            run: vulnesis cbom --no-banner --no-progress --verbose
             artifact: .vulnetix/cbom.cdx.json
           - id: aibom
             name: AIBOM
-            run: vulnetix aibom --commit-scan-max 1 --no-banner --no-progress --verbose
+            run: vulnesis aibom --commit-scan-max 1 --no-banner --no-progress --verbose
             artifact: .vulnetix/ai-bom.cdx.json
 
     steps:
@@ -50,10 +50,10 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Authenticate with Vulnetix
-        run: vulnetix auth login --noninteractive --store project --no-banner --no-progress --verbose
+        run: vulnesis auth login --noninteractive --store project --no-banner --no-progress --verbose
 
       - name: Verify Vulnetix authentication
-        run: vulnetix auth verify --no-banner --no-progress --verbose
+        run: vulnesis auth verify --no-banner --no-progress --verbose
 
       - name: Run ${{ matrix.name }}
         continue-on-error: true
@@ -88,9 +88,9 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Authenticate with Vulnetix
-        run: vulnetix auth login --noninteractive --store project --no-banner --no-progress --verbose
+        run: vulnesis auth login --noninteractive --store project --no-banner --no-progress --verbose
 
       - name: Upload all artifacts to Vulnetix
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: vulnetix gha upload --org-id "$VULNETIX_ORG_ID" --json --no-banner --no-progress --verbose
+        run: vulnesis gha upload --org-id "$VULNETIX_ORG_ID" --json --no-banner --no-progress --verbose
