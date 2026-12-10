@@ -17,10 +17,10 @@ jobs:
     runs-on: [self-hosted, Linux, X64, vulnesis-cf]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
 
       - name: Setup Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v5.6.0
         with:
           go-version: "1.22"
 
@@ -28,7 +28,7 @@ jobs:
         run: cd scripts/validate && go run . ../../
 
       - name: Trigger deploy
-        uses: actions/github-script@v7
+        uses: actions/github-script@v7.1.0
         with:
           script: |
             await github.rest.actions.createWorkflowDispatch({
