@@ -32,7 +32,6 @@ analyze/analyze
 update-breaches
 
 # Vulnesis plugin data (SBOMs, PoCs, memory)
-.vulnetix/
 .claude/
 .vulnesis/*
 !.vulnesis/workflow.yaml
