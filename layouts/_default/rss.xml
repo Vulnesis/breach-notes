@@ -24,7 +24,7 @@
     <link>{{ .Permalink }}</link>
     <description>{{ with .Description }}{{ . | transform.XMLEscape | safeHTML }}{{ else }}{{ site.Params.description | transform.XMLEscape | safeHTML }}{{ end }}</description>
     <generator>Hugo -- gohugo.io</generator>
-    {{- with site.LanguageCode }}
+    {{- with site.Language.Locale }}
     <language>{{ . }}</language>
     {{- end }}
     {{- with site.Params.author }}
