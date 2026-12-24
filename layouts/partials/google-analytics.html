@@ -1,13 +1,26 @@
 {{- if hugo.IsProduction -}}
 {{- with site.Config.Services.GoogleAnalytics.ID -}}
-<!-- Google Analytics -->
-<link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
+<!-- Google Analytics: the page's path only, and of the page before only its host.
+     Not loaded when the address holds a search, because the tag reads it there. -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag() { dataLayer.push(arguments); }
-  gtag("js", new Date());
-  gtag("config", "{{ . }}");
+  (function () {
+    if (!/^(?:\?(?:(?:utm_[a-z]+|gclid|gbraid|wbraid|gad_source)=[^&]*(?:&|$))+)?$/.test(location.search)) return;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+
+    var before = "";
+    try { before = document.referrer ? new URL(document.referrer).origin + "/" : ""; } catch (e) { /* no referrer */ }
+
+    gtag("js", new Date());
+    gtag("set", { page_location: location.origin + location.pathname, page_referrer: before });
+    gtag("config", "{{ . }}");
+
+    var tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtag/js?id={{ . }}";
+    document.head.appendChild(tag);
+  })();
 </script>
 {{- end -}}
 {{- end -}}

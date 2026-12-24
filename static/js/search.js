@@ -27,19 +27,9 @@
   let index    = null;   // loaded once
   let pending  = null;   // debounce timer
 
-  /* ── URL query sync ──────────────────────────────────── */
-  function setQueryParam(raw) {
-    const url = new URL(window.location.href);
-    const value = (raw || '').trim();
-
-    if (value) url.searchParams.set('q', value);
-    else url.searchParams.delete('q');
-
-    const next = `${url.pathname}${url.search}${url.hash}`;
-    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-    if (next !== current) window.history.replaceState(null, '', next);
-  }
-
+  /* ── A search in the link (?q=...) ───────────────────── */
+  // Read once when the page opens. What a visitor types stays in the page and is
+  // not written to the address, where analytics would see it.
   function getInitialQuery() {
     const q = new URLSearchParams(window.location.search).get('q');
     return q ? q.trim() : '';
@@ -274,13 +264,11 @@
       // Place cursor at end
       const len = input.value.length;
       input.setSelectionRange(len, len);
-      setQueryParam(input.value);
     });
   });
 
   /* ── Event wiring ────────────────────────────────────── */
   input.addEventListener('input', () => {
-    setQueryParam(input.value);
     clearTimeout(pending);
     pending = setTimeout(() => runSearch(input.value), DEBOUNCE_MS);
   });
@@ -290,7 +278,6 @@
       if (!overlay.hidden) {
         closeResults();
         input.value = '';
-        setQueryParam('');
       }
       input.blur();
     }
@@ -303,7 +290,6 @@
   closeBtn.addEventListener('click', () => {
     closeResults();
     input.value = '';
-    setQueryParam('');
     input.focus();
   });
 
