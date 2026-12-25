@@ -14,7 +14,7 @@ env:
 
 jobs:
   validate-and-rebuild:
-    runs-on: [self-hosted, Linux, X64, vulnesis-cf]
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4.4.0
